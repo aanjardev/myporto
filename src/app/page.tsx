@@ -5,9 +5,11 @@ import AchievementServer from "@/components/AchievementServer";
 import WorkExperienceSummary from "@/components/WorkExperienceSummary";
 import Contact from "@/components/Contact";
 
+import SectionMotion from "@/components/SectionMotion";
+
 export default function Home() {
   return (
-    <main className="bg-white">
+    <SectionMotion>
       <HeroServer />
       <WorkExperienceSummary />
       <section id="portfolio">
@@ -22,6 +24,6 @@ export default function Home() {
       <section id="contact-section">
         <Contact />
       </section>
-    </main>
+    </SectionMotion>
   );
 }

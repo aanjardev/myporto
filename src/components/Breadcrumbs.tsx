@@ -54,7 +54,7 @@ export default function Breadcrumbs() {
       style={{ padding: "12px 24px" }}
       aria-label="Breadcrumb"
     >
-      <div style={{ maxWidth: 1152, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <ol className="flex items-center flex-wrap gap-1 text-sm">
           {breadcrumbs.map((item, index) => {
             const isLast = index === breadcrumbs.length - 1;

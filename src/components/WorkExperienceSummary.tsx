@@ -11,7 +11,7 @@ export default async function WorkExperienceSummary() {
     <section
       id="work"
       style={{
-        padding: "96px 24px",
+        padding: "96px var(--page-gutter)",
         background: "var(--canvas-light)",
         position: "relative",
         overflow: "hidden",
@@ -31,7 +31,7 @@ export default async function WorkExperienceSummary() {
         }}
       />
 
-      <div style={{ maxWidth: 1152, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         {/* Section Header */}
         <div style={{ textAlign: "center", marginBottom: 30 }}>
           <span

@@ -14,13 +14,13 @@ export default function PortfolioPreview({
   return (
     <section
       style={{
-        padding: "96px 24px",
+        padding: "96px var(--page-gutter)",
         background: "var(--canvas-press)",
         position: "relative",
         overflow: "hidden",
       }}
     >
-      <div style={{ maxWidth: 1152, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         {/* Section Header */}
         <div style={{ textAlign: "center", marginBottom: 30 }}>
           <span

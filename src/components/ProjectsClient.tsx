@@ -101,8 +101,8 @@ export default function ProjectsClient({
         }}
       >
         <div
-          className="px-6 lg:px-0 py-4"
-          style={{ maxWidth: 1152, margin: "0 auto" }}
+          className="px-5 sm:px-6 py-4"
+          style={{ maxWidth: 1328, margin: "0 auto" }}
         >
           <div className="flex flex-col md:flex-row gap-4">
             {/* Search Bar */}
@@ -274,8 +274,8 @@ export default function ProjectsClient({
       </section>
 
       {/* Results Section */}
-      <section style={{ padding: "40px 24px 80px" }}>
-        <div style={{ maxWidth: 1152, margin: "0 auto" }}>
+      <section style={{ padding: "40px var(--page-gutter) 80px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           {hasActiveFilters && (
             <div className="active-filter-bar" aria-label="Active filters">
               <span className="active-filter-label">Filtered by</span>

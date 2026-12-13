@@ -32,3 +32,25 @@ Importer melewati proyek dengan slug atau GitHub URL yang sudah ada, mempertahan
 edit admin, dan menambahkan data awal secara terpisah. Cover SVG berlabel "PROJECT
 COVER" adalah ilustrasi judul, bukan screenshot aplikasi. Ganti melalui admin jika
 screenshot final sudah tersedia.
+
+## Numora
+
+Gambar Numora tersimpan di `public/images/projects/14/`, dengan cover `1.png`
+dan galeri `1.png` sampai `11.png`, berurutan secara numerik.
+Data awal tersimpan di `portfolio.initial.json`; perubahan lokal admin ada di
+`portfolio.json`. Untuk publikasi melalui Git, perbarui data awal juga.
+
+Urutan project mempertimbangkan cakupan sistem, tanggung jawab pribadi, serta
+bukti penggunaan. ERP Dinoyo, SIWRIDE, dan SIPUKA berada di depan; Numora berada di posisi
+keempat karena cakupan lintas aplikasi dan peran product ownership, tanpa klaim
+adopsi atau hasil terukur yang belum dikonfirmasi. Project operasional lain
+mendahului prototipe dan eksperimen. Urutan dapat diubah melalui admin.
+
+## SIWRIDE
+
+SIWRIDE berada di urutan kedua setelah ERP Dinoyo, dengan peran Full-Stack &
+Mobile Development Contributor sesuai CV. Repo publik menunjukkan Laravel,
+Svelte, dan Flutter; tautan website mengarah ke https://siwride.com.
+Gambar SIWRIDE tersimpan di `public/images/projects/15/`, dengan cover `1.png`
+dan galeri `1.png` sampai `8.png`, berurutan secara numerik.
+Periksa data dengan `python3 scripts/check-siwride.py`.

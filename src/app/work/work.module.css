@@ -1,5 +1,5 @@
 .page { min-height: calc(100vh - 64px); background: var(--canvas-press); padding-block: 48px 64px; }
-.container { width: min(1152px, 100%); margin-inline: auto; padding-inline: 24px; }
+.container { width: min(1328px, 100%); margin-inline: auto; padding-inline: 24px; }
 .pageLabel { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
 .pageLabel > span:first-child { font-size: 10px; font-weight: 600; letter-spacing: .2em; color: #62758d; }
 .pageLabel > span:last-child { height: 1px; flex: 1; background: #d5dee9; }

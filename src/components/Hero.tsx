@@ -34,12 +34,13 @@ const Hero = ({ hero }: { hero: HeroData }) => {
 
   return (
     <section
+      className="hero-stage"
       style={{
         background: "var(--canvas-dark)",
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
-        padding: "0 24px",
+        padding: "0 var(--page-gutter)",
         position: "relative",
         overflow: "hidden",
       }}
@@ -86,7 +87,7 @@ const Hero = ({ hero }: { hero: HeroData }) => {
 
       <div
         style={{
-          maxWidth: 1152,
+          maxWidth: 1280,
           margin: "0 auto",
           width: "100%",
           padding: "80px 0",
@@ -104,11 +105,11 @@ const Hero = ({ hero }: { hero: HeroData }) => {
           }}
         >
           {/* ── LEFT: Text Content ── */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div className="hero-copy" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
 
             {/* Eyebrow */}
             {/* <div
-              className="animate-fade-in-up"
+
               style={{ animationDelay: "0.05s" }}
             >
               <span
@@ -126,7 +127,7 @@ const Hero = ({ hero }: { hero: HeroData }) => {
 
             {/* Heading */}
             <div
-              className="animate-fade-in-up"
+
               style={{ animationDelay: "0.12s", display: "flex", flexDirection: "column", gap: 8 }}
             >
               <h1
@@ -168,7 +169,7 @@ const Hero = ({ hero }: { hero: HeroData }) => {
 
             {/* Role Tags */}
             <div
-              className="animate-fade-in-up"
+
               style={{ animationDelay: "0.18s", display: "flex", flexWrap: "wrap", gap: 8 }}
             >
               {[
@@ -198,7 +199,7 @@ const Hero = ({ hero }: { hero: HeroData }) => {
 
             {/* Description */}
             <p
-              className="text-body-lg animate-fade-in-up"
+              className="text-body-lg"
               style={{
                 color: "var(--on-dark-muted)",
                 maxWidth: 500,
@@ -211,7 +212,7 @@ const Hero = ({ hero }: { hero: HeroData }) => {
 
             {/* Buttons */}
             <div
-              className="animate-fade-in-up"
+
               style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -239,7 +240,7 @@ const Hero = ({ hero }: { hero: HeroData }) => {
 
             {/* Stats */}
             {/* <div
-              className="animate-fade-in-up"
+
               style={{
                 paddingTop: 24,
                 borderTop: "1px solid rgba(255,255,255,0.10)",
@@ -293,7 +294,7 @@ const Hero = ({ hero }: { hero: HeroData }) => {
 
           {/* ── RIGHT: Single Portrait Photo ── */}
           <div
-            className="animate-fade-in hero-photo-col"
+            className="hero-photo-col"
             style={{
               display: "flex",
               justifyContent: "center",
@@ -306,10 +307,21 @@ const Hero = ({ hero }: { hero: HeroData }) => {
             {/* Frame */}
             <div
               className="hero-photo-wrapper"
+              onPointerMove={(event) => {
+                if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                const bounds = event.currentTarget.getBoundingClientRect();
+                event.currentTarget.style.setProperty("--tilt-x", `${(event.clientY - bounds.top) / bounds.height * -10 + 5}deg`);
+                event.currentTarget.style.setProperty("--tilt-y", `${(event.clientX - bounds.left) / bounds.width * 12 - 6}deg`);
+              }}
+              onPointerLeave={(event) => {
+                event.currentTarget.style.setProperty("--tilt-x", "0deg");
+                event.currentTarget.style.setProperty("--tilt-y", "0deg");
+              }}
               style={{
                 position: "relative",
               }}
             >
+              <div className="hero-orbit" aria-hidden="true"><span /></div>
               {/* Outer ambient glow */}
               <div
                 aria-hidden
@@ -403,7 +415,7 @@ const Hero = ({ hero }: { hero: HeroData }) => {
                       src={mainPhoto.src}
                       alt={`${hero.nickname} — ${mainPhoto.label || "Profile"}`}
                       fill
-                      className="object-cover object-top transition-transform duration-700 ease-out hover:scale-105"
+                      className="object-cover object-top"
                       onError={() => setImageError(true)}
                       priority
                       sizes="(max-width: 768px) 300px, 440px"

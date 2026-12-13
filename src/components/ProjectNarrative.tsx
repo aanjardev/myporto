@@ -12,7 +12,7 @@ function TextSection({
   accent?: boolean;
 }) {
   return text ? (
-    <section className={accent ? "portfolio-project-outcome" : undefined}>
+    <section className={accent ? "portfolio-project-outcome" : undefined} data-entrance>
       <h2>{title}</h2>
       <p>{text}</p>
     </section>
@@ -26,7 +26,7 @@ function ListSection({
   items?: string[] | null;
 }) {
   return items?.length ? (
-    <section>
+    <section data-entrance>
       <h2>{title}</h2>
       <ul>
         {items.map((item, index) => (
@@ -108,6 +108,7 @@ export default function ProjectNarrative({ project }: { project: Project }) {
         role="tablist"
         aria-label="Project details"
         className="portfolio-project-tabs"
+        data-entrance
       >
         {tabs.map((tab, index) => (
           <button

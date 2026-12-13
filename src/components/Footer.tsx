@@ -9,13 +9,13 @@ export default function Footer() {
       style={{
         background: "var(--canvas-light)",
         borderTop: "1px solid var(--hairline-cloud)",
-        padding: "32px 24px",
+        padding: "32px var(--page-gutter)",
         display: "none",
       }}
     >
       <div
         style={{
-          maxWidth: 1152,
+          maxWidth: 1280,
           margin: "0 auto",
           display: "flex",
           flexWrap: "wrap",

@@ -18,7 +18,7 @@ export default async function WorkPage() {
         <div className={styles.pageLabel}><span>WORK</span><span aria-hidden="true" /></div>
         <div className={styles.layout}>
           <div className={styles.overview}>
-            <header className={styles.hero}>
+            <header data-entrance className={styles.hero}>
               <h1><span>Work</span>experience<span className={styles.period}>.</span></h1>
               <div className={styles.artwork} aria-hidden="true">
                 <div className={styles.orbitOuter} />

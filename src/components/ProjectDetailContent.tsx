@@ -23,7 +23,7 @@ export default function ProjectDetailContent({
   return (
     <main className="portfolio-detail portfolio-project-detail">
       <header className="portfolio-detail-header">
-        <div className="portfolio-container">
+        <div className="portfolio-container" data-entrance>
           <div className="portfolio-detail-topline">
           <Link href="/projects" className="portfolio-back interaction-link">
             &larr; Back to Projects
@@ -85,7 +85,7 @@ export default function ProjectDetailContent({
             </div>
           </aside>
         </div>
-        <nav className="portfolio-adjacent" aria-label="Project navigation">
+        <nav className="portfolio-adjacent" aria-label="Project navigation" data-entrance>
           {prevSlug ? (
             <Link className="interaction-link" href={`/projects/${prevSlug}`}>
               <span>&larr; Previous Project</span>

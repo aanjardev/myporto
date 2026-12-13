@@ -4,6 +4,8 @@ import { headers } from "next/headers";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMotion from "@/components/PageMotion";
+import PortfolioCursor from "@/components/PortfolioCursor";
 // import Breadcrumbs from "@/components/Breadcrumbs";
 
 const rubik = Rubik({ variable: "--font-rubik", subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"] });
@@ -47,6 +49,18 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en" className={`${rubik.variable} ${spaceGrotesk.variable}`}>
       <head>
+        {/* ponytail: mirrors the loader rules in globals.css so the overlay hides the
+            navbar on the first paint, before that stylesheet arrives. */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: [
+              ".portfolio-loader[open],.portfolio-route-loading{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0c1f3f;color:#fff}",
+              ".portfolio-route-loading .portfolio-loader-name{visibility:hidden}",
+              ".page-motion[data-page-enter]{opacity:0}",
+              ".portfolio-loader[open]{margin:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;padding:24px}",
+            ].join(""),
+          }}
+        />
         {!isAdmin && (
           <script
             type="application/ld+json"
@@ -62,7 +76,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             {/* <Breadcrumbs /> */}
           </div>
         )}
-        {children}
+        <noscript><style>{`.page-motion { opacity: 1 !important; }`}</style></noscript>
+        <PageMotion>{children}</PageMotion>
+        {publicInteractions && <PortfolioCursor />}
         {!isAdmin && (
           <div className="print:hidden">
             <Footer />
